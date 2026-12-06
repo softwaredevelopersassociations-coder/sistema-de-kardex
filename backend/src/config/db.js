@@ -4,13 +4,22 @@ const path = require('path');
 const bcrypt = require('bcryptjs');
 require('dotenv').config();
 
-const pool = new Pool({
-  host: process.env.DB_HOST || 'localhost',
-  port: parseInt(process.env.DB_PORT || '5432', 10),
-  user: process.env.DB_USER || 'postgres',
-  password: process.env.DB_PASSWORD || 'cristhiane',
-  database: process.env.DB_NAME || 'sedes_beni',
-});
+const sslConfig = process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : undefined;
+const pool = new Pool(
+  process.env.DATABASE_URL
+    ? {
+        connectionString: process.env.DATABASE_URL,
+        ...(sslConfig ? { ssl: sslConfig } : {}),
+      }
+    : {
+        host: process.env.DB_HOST || 'localhost',
+        port: parseInt(process.env.DB_PORT || '5432', 10),
+        user: process.env.DB_USER || 'postgres',
+        password: process.env.DB_PASSWORD || 'cristhiane',
+        database: process.env.DB_NAME || 'sedes_beni',
+        ...(sslConfig ? { ssl: sslConfig } : {}),
+      }
+);
 
 async function tableExists(client, tableName) {
   const result = await client.query("SELECT to_regclass($1) IS NOT NULL AS present", [`public.${tableName}`]);

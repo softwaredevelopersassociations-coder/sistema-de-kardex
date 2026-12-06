@@ -1,4 +1,6 @@
-# Sistema Digital de Gestión del Carnet Sanitario (SEDES Beni)
+# sistema-de-kardex
+
+## Sistema Digital de Gestión del Carnet Sanitario (SEDES Beni)
 
 Este es el Producto Mínimo Viable (MVP) del Sistema de Gestión del Carnet Sanitario para la Unidad de Salud Ambiental del SEDES Beni en Trinidad, Bolivia. El sistema reemplaza los archivos CARDEX y registros manuales físicos por una solución digital que integra recepción, laboratorios clínicos y consultas médicas.
 
