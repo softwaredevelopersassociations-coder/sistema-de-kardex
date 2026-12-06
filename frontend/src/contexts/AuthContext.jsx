@@ -51,6 +51,7 @@ export function AuthProvider({ children }) {
   };
 
   const logout = () => {
+    api.auth.logout().catch(() => {});
     localStorage.removeItem('token');
     setUser(null);
   };
